@@ -1,0 +1,142 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #4a0814; }
+body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; touch-action: manipulation; }
+button { font: inherit; -webkit-tap-highlight-color: transparent; }
+
+#viewport { position: fixed; inset: 0; overflow: hidden; background: #4a0814; }
+#stage { position: absolute; width: 1170px; height: 2532px; overflow: hidden; transform-origin: top left; background: #4a0814; isolation: isolate; }
+.full { position: absolute; inset: 0; display: block; width: 1170px; height: 2532px; object-fit: fill; user-select: none; -webkit-user-select: none; pointer-events: none; }
+#cover { z-index: 1; }
+#opening { z-index: 2; object-fit: cover; opacity: 0; transition: opacity 180ms ease; }
+#opening.show-video { opacity: 1; }
+#opening-fallback-poster { z-index: 2; object-fit: cover; }
+#letter { z-index: 3; opacity: 0; transition: opacity 280ms ease; }
+#letter.show-letter { opacity: 1; }
+#paper { z-index: 0; }
+#page-one { z-index: 1; }
+#page-two { z-index: 2; }
+#page-three { z-index: 3; }
+#page-four { z-index: 4; display: none; }
+#stage[data-state="fourth-static"] #page-four,
+#stage[data-state="fourth-transition"] #page-four,
+#stage[data-state="fourth-hold"] #page-four,
+#stage[data-state="fifth-transition"] #page-four { display: block; }
+.fourth-layer { opacity: 0; transform-origin: 0 0; }
+#page-five { z-index: 5; display: none; pointer-events: auto; touch-action: pan-y; }
+#stage[data-state="fifth-static"] #page-five,
+#stage[data-state="fifth-transition"] #page-five,
+#stage[data-state="fifth-hold"] #page-five,
+#stage[data-state="sixth-transition"] #page-five { display: block; }
+#stage[data-state="sixth-transition"] #page-five { pointer-events: none; }
+#page-six { z-index: 6; display: none; opacity: 1; overflow: hidden; background: #3b111b; isolation: isolate; pointer-events: auto; }
+#page-six::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 46%, rgba(126,57,63,.30) 0%, rgba(126,57,63,.10) 42%, transparent 74%), radial-gradient(ellipse at 50% 45%, transparent 50%, rgba(20,1,8,.35) 100%), linear-gradient(137deg,#451b24,#341019 54%,#431923); pointer-events: none; }
+#page-six::after { content: ""; position: absolute; inset: 0; opacity: .14; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.43' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.21'/%3E%3C/svg%3E"); mix-blend-mode: screen; pointer-events: none; }
+#stage[data-state="sixth-transition"] #page-six,
+#stage[data-state="sixth-hold"] #page-six { display: block; }
+#stage[data-state="sixth-transition"] #page-six { pointer-events: none; }
+.fifth-group { opacity: 0; }
+@font-face { font-family: "Cormorant Garamond Album"; src: url("./assets/page5/CormorantGaramond-variable.ttf") format("truetype"); font-weight: 300 700; font-style: normal; font-display: swap; }
+.fifth-title { position: absolute; left: 230px; top: 446px; width: 710px; height: auto; pointer-events: none; }
+.fifth-gallery, .fifth-footer { position: absolute; inset: 0; width: 1170px; height: 2532px; }
+.fifth-neighbor { position: absolute; top: 834px; width: 162px; height: 734px; overflow: hidden; border: 4px solid #cf9b94; background: #f7eade; box-shadow: 0 6px 18px #5e1b1b25; }
+.fifth-neighbor-left { left: 69px; }
+.fifth-neighbor-right { right: 69px; }
+.fifth-neighbor img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center; pointer-events: none; }
+.fifth-card { position: absolute; z-index: 1; left: 150px; top: 598px; width: 870px; height: 958px; transform: scale(1.35); transform-origin: top center; }
+.fifth-photo-window { position: absolute; left: 116px; top: 65px; width: 640px; height: 816px; overflow: hidden; background: #f5e9dc; }
+.fifth-photo { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 42%; opacity: 1; pointer-events: none; }
+.fifth-photo.outgoing { z-index: 1; }
+.fifth-photo.landscape { object-fit: contain; }
+.fifth-frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.fifth-footer { pointer-events: none; }
+.fifth-counter { position: absolute; top: 1889px; width: 100%; text-align: center; font: 500 52px/1.2 "Cormorant Garamond Album", Georgia, serif; font-variant-numeric: lining-nums; letter-spacing: .08em; color: #8b171b; }
+.fifth-progress { position: absolute; top: 1984px; left: 378px; width: 414px; height: 4px; background: #d6aaa1; }
+.fifth-progress-fill { width: 9.09%; height: 5px; background: #7e0f16; transition: width 300ms ease; }
+.fifth-nav { position: absolute; top: 2010px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 22px; color: #b75955; }
+.fifth-nav button { flex: 0 0 110px; width: 110px; height: 110px; margin: -26px; padding: 0; border: 0; background: none; color: inherit; font: 44px Georgia, serif; line-height: 1; cursor: pointer; pointer-events: auto; }
+.fifth-nav-line { width: 150px; height: 2px; background: #d5a8a0; }
+.fifth-next-page { position: absolute; top: 2206px; left: 50%; width: 352px; height: 104px; transform: translateX(-50%); border: 2px solid #a64e4b; border-radius: 999px; background: rgba(255, 248, 240, .68); color: #8b171b; font-size: 43px; letter-spacing: .11em; cursor: pointer; pointer-events: auto; }
+.fifth-next-page span { margin-left: 10px; font-family: Georgia, serif; letter-spacing: 0; }
+.fifth-next-page:focus-visible, .sixth-back:focus-visible { outline: 5px solid #b37459; outline-offset: 6px; }
+.sixth-wreath-window, .sixth-wreath-glow { position: absolute; left: 148px; top: 200px; width: 874px; height: 1690px; pointer-events: none; }
+.sixth-wreath-window { top: auto; bottom: 642px; height: 0; overflow: hidden; contain: layout paint; }
+.sixth-wreath { position: absolute; left: 0; bottom: 0; width: 874px; height: 1690px; object-fit: fill; }
+.sixth-wreath-glow { opacity: 0; object-fit: fill; filter: brightness(1.55) saturate(1.12) drop-shadow(0 0 12px rgba(255,225,152,.54)); -webkit-mask-image: linear-gradient(112deg, transparent 40%, rgba(255,255,255,.06) 45%, rgba(255,255,255,.88) 49%, white 50%, rgba(255,255,255,.1) 54%, transparent 59%); mask-image: linear-gradient(112deg, transparent 40%, rgba(255,255,255,.06) 45%, rgba(255,255,255,.88) 49%, white 50%, rgba(255,255,255,.1) 54%, transparent 59%); -webkit-mask-size: 350% 100%; mask-size: 350% 100%; -webkit-mask-position: 100% 50%; mask-position: 100% 50%; }
+.sixth-text-art { position: absolute; display: block; object-fit: contain; opacity: 0; pointer-events: none; }
+.sixth-double-happiness { left: 370px; top: 580px; width: 430px; height: 430px; }
+.sixth-thank-you { left: 160px; top: 930px; width: 850px; height: 294px; }
+.sixth-witness { left: 215px; top: 1130px; width: 760px; height: 263px; }
+.sixth-qr-row { position: absolute; left: 0; top: 1840px; width: 1170px; display: flex; justify-content: center; gap: 105px; opacity: 0; }
+.sixth-qr-item { position: relative; width: 225px; margin: 0; text-align: center; }
+.sixth-qr { display: block; width: 225px; height: 225px; object-fit: contain; image-rendering: auto; }
+.sixth-qr-caption { position: absolute; top: 250px; left: 50%; height: auto; transform: translateX(-50%); max-width: none; }
+.sixth-consultation-caption { width: 205px; }
+.sixth-official-caption { width: 315px; }
+.sixth-back { position: absolute; left: 50%; top: 2265px; width: 420px; height: 120px; transform: translateX(-50%); border: 0; background: transparent; color: #e7c9ad; font-size: 38px; letter-spacing: .08em; cursor: pointer; }
+#page-six.sixth-playing .sixth-wreath-window { animation: sixth-wreath-reveal 3.5s linear .45s forwards; }
+#page-six.sixth-playing .sixth-wreath-glow { animation: sixth-wreath-sheen 2.15s ease-in-out 4.15s forwards; }
+#page-six.sixth-playing .sixth-double-happiness { animation: sixth-text-reveal 1.4s ease 3.30s forwards; }
+#page-six.sixth-playing .sixth-thank-you { animation: sixth-text-reveal 1.5s ease 3.95s forwards; }
+#page-six.sixth-playing .sixth-witness { animation: sixth-text-reveal 1.5s ease 4.55s forwards; }
+#page-six.sixth-playing .sixth-qr-row { animation: sixth-text-reveal 1.2s ease 5.25s forwards; }
+#page-six.sixth-complete .sixth-wreath-window { height: 1690px; }
+#page-six.sixth-complete .sixth-text-art, #page-six.sixth-complete .sixth-qr-row { opacity: 1; }
+@keyframes sixth-wreath-reveal { from { height: 0; } to { height: 1690px; } }
+@keyframes sixth-wreath-sheen { 0% { opacity: 0; -webkit-mask-position: 100% 50%; mask-position: 100% 50%; } 12% { opacity: .78; } 82% { opacity: .78; } 100% { opacity: 0; -webkit-mask-position: 0% 50%; mask-position: 0% 50%; } }
+@keyframes sixth-text-reveal { from { opacity: 0; } to { opacity: 1; } }
+.first-ink, .second-ink { opacity: 0; }
+.first-ink {
+  position: absolute;
+  left: var(--ink-x);
+  top: var(--ink-y);
+  overflow: hidden;
+  pointer-events: none;
+  filter: blur(1.5px);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.first-ink > img {
+  left: calc(0px - var(--ink-x));
+  top: calc(0px - var(--ink-y));
+}
+
+/* 第二页保持银羽静态定稿的摆放位置。仅内容层有固定偏移；纸张背景无变换。 */
+.second-ampersand { z-index: 1; transform: translateY(210px); }
+.second-were, .second-getting { z-index: 2; transform: translateY(235px); }
+.second-married { z-index: 2; transform: translateY(245px); }
+.second-xiong, .second-kai, .second-yang, .second-yang2 { z-index: 3; transform: translateY(240px); }
+
+/* 第三页使用用户提供的照片与拱框合成图，纸张背景依旧独立且固定。 */
+.third-ink { opacity: 0; }
+.third-composite { z-index: 1; }
+.third-text { z-index: 3; }
+.third-divider-two { transform: translateY(171px); }
+.third-divider-three { transform: translateY(396px); }
+
+#video-fallback { position: absolute; z-index: 8; left: 50%; bottom: calc(8% + var(--crop-bottom, 0px)); transform: translateX(-50%); display: flex; gap: 18px; white-space: nowrap; }
+#video-fallback button { border: 1px solid rgba(231,199,141,.65); border-radius: 999px; padding: 13px 23px; background: rgba(48,7,17,.72); color: #fff4df; font-size: 28px; cursor: pointer; }
+#video-fallback button:focus-visible { outline: 4px solid #f8dd9e; outline-offset: 4px; }
+#seal { position: absolute; z-index: 5; left: 37%; top: 41%; width: 26%; height: 17%; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+#seal:focus-visible { outline: 5px solid #f8dd9e; }
+#stage:not([data-state="cover"]):not([data-state="starting"]) #seal { display: none; }
+.message { position: absolute; z-index: 6; bottom: 11%; left: 50%; transform: translateX(-50%); padding: 18px 28px; border-radius: 40px; color: #fff4df; background: rgba(45, 5, 15, .75); white-space: nowrap; font-size: 34px; }
+.panel { position: absolute; z-index: 8; left: 10%; top: 40%; width: 80%; padding: 45px 35px; border: 1px solid #e7c78d; border-radius: 18px; color: #fff4df; background: rgba(48, 7, 17, .94); text-align: center; font-size: 40px; }
+.panel p { margin: 0 0 30px; }
+.panel-actions { display: flex; gap: 18px; justify-content: center; }
+.panel button, #replay { border: 1px solid #e7c78d; border-radius: 12px; color: #fff4df; background: rgba(97, 17, 32, .94); padding: 18px 25px; cursor: pointer; font-size: 32px; }
+#replay { position: absolute; z-index: 7; right: 45px; top: 55px; background: rgba(71, 15, 24, .75); }
+#music-toggle { position: absolute; z-index: 7; left: 45px; top: 55px; min-width: 210px; height: 132px; padding: 0 20px; border: 1px solid #e7c78d; border-radius: 999px; color: #fff4df; background: rgba(71, 15, 24, .78); font-size: 31px; cursor: pointer; }
+#music-toggle:focus-visible { outline: 5px solid #f8dd9e; outline-offset: 5px; }
+[hidden] { display: none !important; }
+
+/* Narrow portrait webviews: controls remain inside the visible crop. */
+#music-toggle, #replay { top: calc(55px + var(--crop-top, 0px)); }
+.fifth-next-page { top: min(2206px, calc(2532px - var(--crop-bottom, 0px) - 150px)); }
+.sixth-back { top: min(2265px, calc(2532px - var(--crop-bottom, 0px) - 150px)); }
+
+/* Allocate compositing hints only during the approved transitions. */
+#stage[data-state="second-transition"] .second-ink,
+#stage[data-state="third-reveal"] .second-ink { will-change: opacity, filter; }
+#stage[data-state="third-reveal"] .third-ink { will-change: opacity; }
+#stage[data-state="fourth-transition"] .fourth-layer { will-change: opacity; }
+#stage[data-state="fifth-transition"] .fifth-group { will-change: opacity; }

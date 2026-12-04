@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#4a0814">
+  <title>婚礼邀请函</title>
+  <link rel="stylesheet" href="./styles-v5.css?v=20261204-iosfix-live2">
+  <script src="./asset-loader.js?v=20261204-iosfix-live1" defer></script>
+  <script src="./app-v3.js?v=20261204-iosfix-live2" defer></script>
+  <script src="./page4-static.js?v=20261204-iosfix-live1" defer></script>
+  <script src="./page5-album.js?v=20261204-iosfix-live1" defer></script>
+<script>
+// Opt-in diagnostics only: ?debug=1. Never changes the normal invitation UI.
+if (new URLSearchParams(location.search).get('debug') === '1') {
+  const phaseKey = 'peony001:iosfix2:stage';
+  let previousPhase = '';
+  try { previousPhase = sessionStorage.getItem(phaseKey) || ''; } catch (_) {}
+  const diagnostics = [];
+  const showDiagnostic = message => {
+    diagnostics.push(message);
+    let box = document.getElementById('ios-debug');
+    if (!box && document.body) {
+      box = document.createElement('pre');
+      box.id = 'ios-debug';
+      box.style.cssText = 'position:fixed;z-index:2147483647;left:8px;right:8px;bottom:8px;max-height:38vh;overflow:auto;padding:10px;background:#21030ded;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;overflow-wrap:anywhere';
+      document.body.append(box);
+    }
+    if (box) box.textContent = diagnostics.slice(-12).join('\n');
+  };
+  window.addEventListener('error', event => showDiagnostic(`error: ${event.message || event.target?.src || 'unknown'} @ ${event.filename || ''}:${event.lineno || ''}`), true);
+  window.addEventListener('unhandledrejection', event => showDiagnostic(`rejection: ${String(event.reason?.stack || event.reason)}`));
+  document.addEventListener('DOMContentLoaded', () => {
+    const stage = document.getElementById('stage');
+    const navigation = performance.getEntriesByType('navigation')[0];
+    showDiagnostic('iOS 修复 v2 / ' + (navigation?.type || 'unknown'));
+    if (previousPhase) showDiagnostic('上次阶段：' + previousPhase);
+    const recordPhase = () => {
+      const phase = stage.dataset.state;
+      try { sessionStorage.setItem(phaseKey, phase); } catch (_) {}
+      showDiagnostic('当前阶段：' + phase);
+    };
+    new MutationObserver(recordPhase).observe(stage, { attributes: true, attributeFilter: ['data-state'] });
+    recordPhase();
+  }, { once: true });
+}
+</script>
+</head>
+<body>
+<main id="viewport" aria-label="婚礼邀请函">
+  <div id="stage" data-state="cover">
+    <img width="1170" height="2532" id="cover" class="full" src="./art/incoming/PEONY001_phase1_candidate_v3/01_cover/envelope_cover_1170x2532.png" alt="红色花纹信封，中央有金色火漆" draggable="false">
+    <video id="opening" class="full" preload="metadata" muted playsinline webkit-playsinline poster="./assets/opening_first_frame.jpg?v=20261204-iosfix-live1" x5-playsinline x5-video-player-type="h5-page" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" aria-label="邀请函开封动画">
+      <source src="./art/incoming/PEONY001_phase1_candidate_v3/02_opening/opening_selected_wan30_no_watermark.mp4?v=20261202-2" type="video/mp4">
+    </video>
+    <img id="opening-fallback-poster" class="full" width="978" height="2118" data-src="./assets/opening_first_frame.jpg" alt="" aria-hidden="true" hidden>
+    <audio id="music" src="./assets/audio/invitation_music.m4a" preload="none" loop></audio>
+
+    <div id="letter" class="full" aria-label="邀请函内页">
+      <!-- 唯一纸张背景。两页切换时它始终固定在同一坐标，不参与切页动画。 -->
+      <img width="853" height="1844" id="paper" class="full" data-src="./art/confirmed/shared/background_current_1170x2532.png" alt="" draggable="false">
+
+      <div id="page-one" class="full" aria-label="邀请函第一页">
+        <div class="first-ink" data-first="xi" style="--ink-x:293px;--ink-y:611px;width:570px;height:367px"><img width="1170" height="2532" class="full" data-src="./art/incoming/PEONY001_phase1_candidate_v3/03_first_page/letter_layers/text_01_xi.png" alt="囍" draggable="false"></div>
+        <div class="first-ink" data-first="ornament1" style="--ink-x:404px;--ink-y:1005px;width:378px;height:87px"><img width="1170" height="2532" class="full" data-src="./art/incoming/PEONY001_phase1_candidate_v3/03_first_page/letter_layers/ornament_01.png" alt="" draggable="false"></div>
+        <div class="first-ink" data-first="invitation" style="--ink-x:194px;--ink-y:1115px;width:788px;height:282px"><img width="1170" height="2532" class="full" data-src="./art/incoming/PEONY001_phase1_candidate_v3/03_first_page/letter_layers/text_02_invitation.png" alt="诚挚邀请" draggable="false"></div>
+        <div class="first-ink" data-first="ornament2" style="--ink-x:396px;--ink-y:1368px;width:386px;height:91px"><img width="1170" height="2532" class="full" data-src="./art/incoming/PEONY001_phase1_candidate_v3/03_first_page/letter_layers/ornament_02.png" alt="" draggable="false"></div>
+        <div class="first-ink" data-first="welcome" style="--ink-x:295px;--ink-y:1476px;width:611px;height:215px"><img width="1170" height="2532" class="full" data-src="./art/incoming/PEONY001_phase1_candidate_v3/03_first_page/letter_layers/text_03_welcome.png" alt="敬请光临" draggable="false"></div>
+      </div>
+
+      <div id="page-two" class="full" aria-label="邀请函第二页：We're getting married，熊凯与杨洋">
+        <img width="853" height="1844" class="full second-ink second-ampersand" data-second="ampersand" data-src="./assets/page2/ampersand.png" alt="" draggable="false">
+        <img width="1170" height="2532" class="full second-ink second-were" data-second="were" data-src="./assets/page2/were.png" alt="WE'RE" draggable="false">
+        <img width="1170" height="2532" class="full second-ink second-getting" data-second="getting" data-src="./assets/page2/getting.png" alt="GETTING" draggable="false">
+        <img width="1170" height="2532" class="full second-ink second-married" data-second="married" data-src="./assets/page2/married.png" alt="MARRIED" draggable="false">
+        <img width="1170" height="2532" class="full second-ink second-xiong" data-second="xiong" data-src="./assets/page2/xiong.png" alt="熊" draggable="false">
+        <img width="1170" height="2532" class="full second-ink second-kai" data-second="kai" data-src="./assets/page2/kai.png" alt="凯" draggable="false">
+        <img width="1170" height="2532" class="full second-ink second-yang" data-second="yang" data-src="./assets/page2/yang.png" alt="杨" draggable="false">
+        <img width="1170" height="2532" class="full second-ink second-yang2" data-second="yang2" data-src="./assets/page2/yang2.png" alt="洋" draggable="false">
+      </div>
+
+      <div id="page-three" class="full" aria-label="邀请函第三页：婚宴时间与地点">
+        <img width="1170" height="2532" class="full third-ink third-composite" data-third="composite" data-src="./assets/page3/01_arch_photo_composite.png" alt="新人合照与拱形相框" draggable="false">
+        <img width="1170" height="2532" class="full third-ink third-text" data-third="title" data-src="./assets/page3/02_WEDDING_BANQUET.png" alt="WEDDING BANQUET" draggable="false">
+        <img width="1170" height="2532" class="full third-ink third-text" data-third="divider1" data-src="./assets/page3/03_divider.png" alt="" draggable="false">
+        <img width="1170" height="2532" class="full third-ink third-text" data-third="date" data-src="./assets/page3/04_date.png" alt="2026年12月12日 星期六" draggable="false">
+        <img width="1170" height="2532" class="full third-ink third-text third-divider-two" data-third="divider2" data-src="./assets/page3/03_divider.png" alt="" draggable="false">
+        <img width="1170" height="2532" class="full third-ink third-text" data-third="venue" data-src="./assets/page3/05_venue.png" alt="宜州宴 东正礼宴" draggable="false">
+        <img width="1170" height="2532" class="full third-ink third-text" data-third="hall" data-src="./assets/page3/06_hall.png" alt="千禧金色2号厅" draggable="false">
+        <img width="1170" height="2532" class="full third-ink third-text third-divider-three" data-third="divider3" data-src="./assets/page3/03_divider.png" alt="" draggable="false">
+        <img width="1170" height="2532" class="full third-ink third-text" data-third="address" data-src="./assets/page3/07_address.png" alt="广西壮族自治区河池市宜州区庆远镇冯京路冯京公园旁" draggable="false">
+      </div>
+
+      <div id="page-four" class="full" aria-label="邀请函第四页：婚礼流程">
+        <img width="1170" height="2532" class="full fourth-layer" data-src="./assets/page4/01_top_bouquet.png" data-box="93,63,1117,430" data-target="585,655,.47" alt="" draggable="false">
+        <img width="1170" height="2532" class="full fourth-layer" data-src="./assets/page4/02_timeline.png" data-box="40,508,1078,721" data-target="585,826,.58" alt="婚礼流程" draggable="false">
+        <img width="1170" height="2532" class="full fourth-layer" data-src="./assets/page4/03_guest_arrival.png" data-box="403,936,767,1022" data-target="585,1038,.77" alt="宾客签到" draggable="false">
+        <img width="1170" height="2532" class="full fourth-layer" data-src="./assets/page4/04_time_1700.png" data-box="474,1067,697,1133" data-target="585,1122,.68" alt="17:00" draggable="false">
+        <img width="1170" height="2532" class="full fourth-layer" data-src="./assets/page3/03_divider.png" data-box="417,1422,754,1473" data-target="585,1242,1" alt="" draggable="false">
+        <img width="1170" height="2532" class="full fourth-layer" data-src="./assets/page4/05_ceremony.png" data-box="402,1462,768,1547" data-target="585,1360,.77" alt="婚礼仪式" draggable="false">
+        <img width="1170" height="2532" class="full fourth-layer" data-src="./assets/page4/06_time_1730.png" data-box="474,1662,697,1728" data-target="585,1443,.68" alt="17:30" draggable="false">
+        <img width="1170" height="2532" class="full fourth-layer" data-src="./assets/page3/03_divider.png" data-box="417,1422,754,1473" data-target="585,1564,1" alt="" draggable="false">
+        <img width="1170" height="2532" class="full fourth-layer" data-src="./assets/page4/07_banquet.png" data-box="402,2026,768,2112" data-target="585,1682,.77" alt="婚宴用餐" draggable="false">
+        <img width="1170" height="2532" class="full fourth-layer" data-src="./assets/page4/08_time_1800.png" data-box="474,2235,697,2301" data-target="585,1764,.68" alt="18:00" draggable="false">
+      </div>
+
+      <div id="page-five" class="full" aria-label="邀请函第五页：左右滑动查看 11 张婚纱照">
+        <img width="2172" height="724" class="fifth-title fifth-group" data-src="./assets/page5/title_our_moments.png" alt="our moments" draggable="false">
+        <div class="fifth-gallery fifth-group">
+          <div class="fifth-neighbor fifth-neighbor-left"><img width="1280" height="1920" id="fifth-prev-photo" data-src="./assets/page5/photos/11.jpg" alt="" draggable="false"></div>
+          <div class="fifth-neighbor fifth-neighbor-right"><img width="1280" height="1920" id="fifth-next-photo" data-src="./assets/page5/photos/02.jpg" alt="" draggable="false"></div>
+          <div class="fifth-card">
+            <div class="fifth-photo-window"><img width="1280" height="1920" id="fifth-main-photo" class="fifth-photo" data-src="./assets/page5/photos/01.jpg" alt="婚纱照第 1 张，共 11 张" draggable="false"></div>
+            <img width="1195" height="1316" class="fifth-frame" data-src="./assets/page5/photo_frame_hollow.png" alt="" draggable="false">
+          </div>
+        </div>
+        <div class="fifth-footer fifth-group">
+          <div id="fifth-counter" class="fifth-counter" aria-live="polite">01 / 11</div>
+          <div class="fifth-progress" aria-hidden="true"><div id="fifth-progress-fill" class="fifth-progress-fill"></div></div>
+          <div class="fifth-nav">
+            <button id="fifth-previous" type="button" aria-label="上一张照片">←</button>
+            <span class="fifth-nav-line" aria-hidden="true"></span>
+            <button id="fifth-next" type="button" aria-label="下一张照片">→</button>
+          </div>
+          <button id="fifth-next-page" class="fifth-next-page" type="button" aria-label="进入邀请函最后一页">下一页 <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+
+      <div id="page-six" class="full" aria-label="邀请函最后一页：囍，感谢赴约，见证幸福">
+        <div class="sixth-wreath-window"><img width="798" height="1972" class="sixth-wreath" data-src="./assets/page6/peony_wreath.png" alt="牡丹花环" draggable="false"></div>
+        <img width="798" height="1972" class="sixth-wreath-glow" data-src="./assets/page6/peony_wreath.png" alt="" aria-hidden="true" draggable="false">
+        <img width="1254" height="1254" class="sixth-text-art sixth-double-happiness" data-src="./assets/page6/double_happiness.png" alt="囍" draggable="false">
+        <img width="2134" height="737" class="sixth-text-art sixth-thank-you" data-src="./assets/page6/thank_you_arrival.png" alt="感谢赴约" draggable="false">
+        <img width="2134" height="737" class="sixth-text-art sixth-witness" data-src="./assets/page6/witness_happiness.png" alt="见证幸福" draggable="false">
+        <section class="sixth-qr-row" aria-label="二维码">
+          <figure class="sixth-qr-item"><img width="1200" height="1200" class="sixth-qr" data-src="./assets/page6/custom_consultation_qr.png" alt="定制咨询微信二维码" draggable="false"><img width="1152" height="427" class="sixth-qr-caption sixth-consultation-caption" data-src="./assets/page6/custom_consultation_caption.png" alt="定制咨询" draggable="false"></figure>
+          <figure class="sixth-qr-item"><img width="1200" height="1200" class="sixth-qr" data-src="./assets/page6/luna_moth_official_qr.png" alt="LUNA MOTH 公众号二维码" draggable="false"><img width="1763" height="315" class="sixth-qr-caption sixth-official-caption" data-src="./assets/page6/luna_moth_official_caption.png" alt="LUNA MOTH公众号" draggable="false"></figure>
+        </section>
+        <button id="sixth-back" class="sixth-back" type="button" aria-label="返回相册">← 返回相册</button>
+      </div>
+    </div>
+
+    <button id="seal" type="button" aria-label="点击火漆，打开邀请函"></button>
+    <div id="loading" class="message" role="status" aria-live="polite" hidden>正在开启邀请函…</div>
+    <div id="error" class="panel" role="alert" hidden>
+      <p id="error-text">开封动画未能播放</p>
+      <div class="panel-actions"><button id="retry" type="button">重试</button><button id="skip" type="button">直接查看邀请函</button></div>
+    </div>
+    <div id="video-fallback" aria-label="开场动画播放选项" hidden>
+      <button id="video-tap-play" type="button">点击播放</button>
+      <button id="video-tap-skip" type="button">直接进入</button>
+    </div>
+    <button id="replay" type="button" aria-label="重播邀请函" hidden>重播</button>
+    <button id="music-toggle" type="button" aria-label="背景音乐" aria-pressed="false" hidden>♫ 音乐关</button>
+  </div>
+</main>
+</body>
+</html>
